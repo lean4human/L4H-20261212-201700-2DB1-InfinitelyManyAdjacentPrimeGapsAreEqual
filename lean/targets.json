@@ -31,11 +31,11 @@
         "locator": "Part A, Problem 3, printed page 292, the final clause of the opening conjecture.",
         "path": "README.md",
         "prior_credit": "Erdős proposed infinitude. Erdős and Rényi gave an upper bound for the frequency of ties.",
-        "revision": "05829040f945dec1a4354c16a5d726a585e3d373",
-        "sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a"
+        "revision": "149be45ffeb697e69f97798621623c39e732fcfc",
+        "sha256": "4514db3c27655daa692586a7f1ad647fac6ffbd22779c5c054faedae5148385b"
       },
       "state": "preparing",
-      "target_digest": "bc3300edbc95fb13ddc85e6cffee6283429a23ca5168d803a2d0231e8131defb"
+      "target_digest": "0c50c0e2cb7b1e94040deb253f58fee7dd1b67995440209d92d3a741765f9fbf"
     }
   }
 }
