@@ -24,6 +24,30 @@
           "value": "这一命题刻画了是否存在起始下标任意大的三个连续素数所成的等差数列。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the gaps are one and two. At index one they are both two. Changing the origin of the numbering preserves infinitude.",
+        "correspondence": {
+          "conclusion": "The indices with equal adjacent gaps form an infinite set. Equivalently, equally spaced triples of consecutive primes occur at arbitrarily large starting indices.",
+          "correspondence": "Substituting the old gap function at n gives the new left side. Substituting it at n plus one gives the new right side. Equality symmetry identifies their order with the source. The same set carries the positive infinitude assertion.",
+          "definitions": "Enumerate all primes in increasing order starting at zero. A gap is the natural-number difference between the prime at the successor index and the prime at the current index.",
+          "hypotheses": "Every natural index is eligible. The three terms come from successive positions in the full prime enumeration.",
+          "reviewer": "site-review-UfpbJqv7xeodYEaZDZ9aBU-YuB5AopEMAyCxBpkJh6g",
+          "scope": "The review covers the equality clause of Problem 3. Its two half-density clauses and its questions about strict chains are separate branches. Chowla's result in Problem 5 covers triples that may skip primes.",
+          "source_statement": "The final conjectural clause in Part A, Problem 3, on printed page 292 asserts that the next gap equals the current gap for infinitely many indices."
+        },
+        "dependencies": "The expanded terms use Mathlib's Nat.nth, Nat.Prime, natural subtraction, equality, and Set.Infinite. The gap expansion and the equality predicate agree with the pinned Formal Conjectures declarations.",
+        "domains": "The indices, prime values, and both subtractions are natural numbers. The shared middle prime is the immediate successor of the first and the immediate predecessor of the last.",
+        "evidence": {
+          "audit_sha256": "7a0afe29b3d76dfe1482a96bcaff7ea0638cc0d7b046e51ee55312c4258afd80",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9ccbcd31b23b28679a0bbdc0e462bde2573901cdf6df9a72e720636676661a0e"
+        },
+        "nonvacuity": "The consecutive triple three, five, and seven supplies a qualifying index. The conjecture asks for such indices beyond every natural bound.",
+        "preparer": "site-publication-149be45ffeb697e69f97798621623c39e732fcfc",
+        "reviewer": "site-review-UfpbJqv7xeodYEaZDZ9aBU-YuB5AopEMAyCxBpkJh6g",
+        "source_sha256": "4514db3c27655daa692586a7f1ad647fac6ffbd22779c5c054faedae5148385b",
+        "target_digest": "0c50c0e2cb7b1e94040deb253f58fee7dd1b67995440209d92d3a741765f9fbf"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "149be45ffeb697e69f97798621623c39e732fcfc",
         "sha256": "4514db3c27655daa692586a7f1ad647fac6ffbd22779c5c054faedae5148385b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c50c0e2cb7b1e94040deb253f58fee7dd1b67995440209d92d3a741765f9fbf"
     }
   }
