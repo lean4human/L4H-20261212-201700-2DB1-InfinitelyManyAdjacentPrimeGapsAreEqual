@@ -24,6 +24,30 @@
           "value": "这一命题刻画了是否存在起始下标任意大的三个连续素数所成的等差数列。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the consecutive primes are two, three, and five, and their gaps are one and two. At index one the consecutive primes are three, five, and seven, and both gaps are two.",
+        "correspondence": {
+          "conclusion": "The set of indices at which the two successive gaps are equal is infinite. This is equivalent to finding a qualifying index beyond every natural bound.",
+          "correspondence": "At each index, the first difference runs from the first prime of the triple to the middle prime. The second runs from the middle prime to the last prime. Reversing the displayed equality has the same truth value. Using a zero-based numbering of the primes preserves the infinitude claim.",
+          "definitions": "The frozen manuscript enumerates all primes in increasing order from zero. Its gap at an index is the next prime minus the current prime.",
+          "hypotheses": "The index ranges over all natural numbers. Primality, increasing order, and adjacency follow from the enumeration of all primes.",
+          "reviewer": "site-review-5GvwxPhjmzJAxTdpQigyoudrjMsxONK3PdkJXPFDIc8",
+          "scope": "The target covers the equality clause in Problem 3. The density conjectures and strict chains of inequalities are separate questions. Problem 5 credits Chowla with an infinitude theorem for triples that may skip primes.",
+          "source_statement": "On printed page 292 of Some unsolved problems, the final clause of the opening conjecture in Part A, Problem 3, says that d at index n plus one equals d at index n for infinitely many n."
+        },
+        "dependencies": "The target uses Mathlib's enumeration of the primes, natural-number subtraction, and set infinitude. The frozen gap agrees with primeGap in the pinned Formal Conjectures source. The pinned conjecture is a statement of the problem.",
+        "domains": "The primes, the two gaps, and the starting index have natural-number values. The two gap indices differ by one, and each gap spans one step of the full prime enumeration.",
+        "evidence": {
+          "audit_sha256": "69485261a3c61f672b613968838966b65a644807361b62be8de60aad52922dbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6d69fd453978869ef159dd0840cecd0f7f8c42bcf610ecc53adf073002fdb1f"
+        },
+        "nonvacuity": "Three, five, and seven give an actual member of the set. The source asks whether such members occur arbitrarily far along the prime list.",
+        "preparer": "site-publication-05829040f945dec1a4354c16a5d726a585e3d373",
+        "reviewer": "site-review-5GvwxPhjmzJAxTdpQigyoudrjMsxONK3PdkJXPFDIc8",
+        "source_sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a",
+        "target_digest": "bc3300edbc95fb13ddc85e6cffee6283429a23ca5168d803a2d0231e8131defb"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "05829040f945dec1a4354c16a5d726a585e3d373",
         "sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc3300edbc95fb13ddc85e6cffee6283429a23ca5168d803a2d0231e8131defb"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The term at index zero is two, and the successor term is three.",
+      "clause": "prime-enumeration",
+      "conclusion": "The first two terms are two and three, as in both frozen languages.",
+      "definitions": "Nat.nth applied to Nat.Prime enumerates all primes in increasing order.",
+      "dependencies": "Mathlib provides the prime predicate and its ordered enumeration.",
+      "hypotheses": "The infinitude of the primes ensures that every index has a prime.",
+      "nonvacuity": "The enumeration contains the initial primes two, three, five, and seven.",
+      "quantifiers": "The enumeration supplies a prime at every natural index.",
+      "scope_and_credit": "The enumeration supplies the successive primes in Erdős's definition of a gap. Zero-based indexing fixes the manuscript's index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first gap is one, from two to three.",
+      "clause": "gap-definition",
+      "conclusion": "The natural-number subtraction gives the positive difference in the source.",
+      "definitions": "The function subtracts the prime at the current index from its immediate successor.",
+      "dependencies": "The local function expands the primeGap definition used by pinned Formal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b.",
+      "hypotheses": "Strict increase places the larger prime first in the subtraction.",
+      "nonvacuity": "The gaps from three to five and from five to seven both have value two.",
+      "quantifiers": "The local gap function is defined at each natural index.",
+      "scope_and_credit": "The definition matches the first sentence of Erdős's Problem 3 and both frozen descriptions of the gap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five, eleven, and seventeen have equal differences of six. The intervening primes seven and thirteen prevent this triple from supplying an index of the target set.",
+      "clause": "adjacent-gap-equality",
+      "conclusion": "Equality of the two gaps is equivalent to those three primes forming an arithmetic progression.",
+      "definitions": "The two gaps share the prime at the middle index and together span three consecutive primes.",
+      "dependencies": "The predicate uses equality of the two values of the local gap function. Symmetry of equality accounts for the reversed order in Lean.",
+      "hypotheses": "The indices of the three primes are successive by construction.",
+      "nonvacuity": "Three, five, and seven satisfy both equal spacing and consecutiveness.",
+      "quantifiers": "The predicate compares the two gaps at each candidate starting index.",
+      "scope_and_credit": "Erdős treats adjacent gaps in Problem 3. In Problem 5 on the same page, he cites Chowla's infinitude theorem for the broader class of triples that may skip primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing between zero-based and one-based numbering preserves infinitude. The finite initial examples only verify individual memberships.",
+      "clause": "infinitely-many-indices",
+      "conclusion": "The proposition asserts infinitely many equally spaced triples of consecutive primes. The current Erdős Problems entry 141 records this length-three case as open.",
+      "definitions": "Each qualifying index determines one triple. Distinct indices give distinct triples because their first primes differ.",
+      "dependencies": "The target uses Mathlib's Set.Infinite. Its predicate and quantifier agree with erdos_218.variants.infinite_equal_prime_gap in the pinned file FormalConjectures/ErdosProblems/218.lean.",
+      "hypotheses": "The starting index is any natural number. The common gap is free to vary across indices.",
+      "nonvacuity": "Index one witnesses membership. The infinitude quantifier requires qualifying indices beyond every finite bound.",
+      "quantifiers": "Set.Infinite requires infinitely many distinct starting indices satisfying the equality. For a subset of the naturals this is equivalent to unboundedness.",
+      "scope_and_credit": "Erdős discussed the question in 1955 and conjectured infinitude on page 292 in 1957. The zero-shift bound proved by Erdős and Rényi in 1950 implies density zero. An infinite set can have density zero. Erdős still describes infinitude as beyond reach on page 79 of his 1985 paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6d69fd453978869ef159dd0840cecd0f7f8c42bcf610ecc53adf073002fdb1f",
+  "repository": "lean4human/L4H-20261212-201700-2DB1-InfinitelyManyAdjacentPrimeGapsAreEqual",
+  "reviewer_operation": "site-review-5GvwxPhjmzJAxTdpQigyoudrjMsxONK3PdkJXPFDIc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed gap definition and the infinitude clause in Part A, Problem 3, supply the complete selected claim. The two density clauses and the later strict inequalities on page 292 ask separate questions. The English and Chinese manuscripts both preserve the equality and the infinitude quantifier. KaTeX rendered the lower index bound, prime enumeration, subtraction, and equality with the intended symbols and subscripts.",
+  "source_digest": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a",
+  "target_id": "proposition"
+}
