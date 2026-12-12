@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime at index zero is two, and the prime at index one is three.",
+      "clause": "prime-enumeration",
+      "conclusion": "The enumeration supplies exactly the three successive prime values in both forms of the target.",
+      "definitions": "Nat.nth Nat.Prime gives the increasing enumeration of the natural-number primes.",
+      "dependencies": "Both frozen targets use the same Mathlib prime predicate and enumeration.",
+      "hypotheses": "The infinitude of the primes makes the enumeration valid at each successor index.",
+      "nonvacuity": "The first four entries are two, three, five, and seven.",
+      "quantifiers": "The enumeration supplies a prime at every natural index.",
+      "scope_and_credit": "The zero-based enumeration in both languages represents the consecutive primes in Erdős's gap definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the expanded terms subtract two from three and three from five.",
+      "clause": "gap-definition",
+      "conclusion": "Each expansion retains the positive natural-number difference without truncation.",
+      "definitions": "The left term is the old gap at n. The right term is the old gap at n plus one, with last index n plus one plus one.",
+      "dependencies": "The terms expand primeGap from Formal Conjectures at revision 9bc65daced6ad17f08f3fada894af359ce75c38b.",
+      "hypotheses": "Strict increase of the primes ensures each minuend exceeds its subtrahend.",
+      "nonvacuity": "At index one both expanded differences are two.",
+      "quantifiers": "The two subtractions apply at n and its successor for every natural n.",
+      "scope_and_credit": "Both differences use the definition at the start of Erdős's Problem 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five, eleven, and seventeen have common difference six. Seven and thirteen intervene, so this triple supplies no qualifying index.",
+      "clause": "adjacent-gap-equality",
+      "conclusion": "The equality holds exactly when the three consecutive primes have a common difference.",
+      "definitions": "The prime at n plus one ends the first gap and starts the second.",
+      "dependencies": "The old comparison becomes the new comparison by substituting its local definition. Equality symmetry matches the printed order.",
+      "hypotheses": "Successive indices force the three primes to be consecutive in the full list.",
+      "nonvacuity": "Three, five, and seven meet both spacing and consecutiveness.",
+      "quantifiers": "One equality is tested at each candidate starting index.",
+      "scope_and_credit": "Problem 3 concerns adjacent gaps. Problem 5 credits Chowla with proving infinitude when triples may skip primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shift from numbering the primes at one to numbering them at zero preserves infinitude.",
+      "clause": "infinitely-many-indices",
+      "conclusion": "The replacement asserts the same positive infinitude proposition as the original equality branch. The consecutive length-three case remains open.",
+      "definitions": "Each qualifying index determines one consecutive triple. Its first prime determines that index uniquely.",
+      "dependencies": "The proposition matches erdos_218.variants.infinite_equal_prime_gap in the pinned FormalConjectures/ErdosProblems/218.lean.",
+      "hypotheses": "Every natural index is allowed, including zero. The gap size can vary with the index.",
+      "nonvacuity": "Index one is a member of the set. Infinitude requires a member beyond every finite bound.",
+      "quantifiers": "Set.Infinite requires infinitely many distinct qualifying natural indices.",
+      "scope_and_credit": "Erdős discusses infinitude in 1955, conjectures it in 1957, and revisits it on page 79 in 1985. The zero-shift bound in Erdős and Rényi's 1950 Theorem 2 gives density zero, which is compatible with infinitude.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ccbcd31b23b28679a0bbdc0e462bde2573901cdf6df9a72e720636676661a0e",
+  "repository": "lean4human/L4H-20261212-201700-2DB1-InfinitelyManyAdjacentPrimeGapsAreEqual",
+  "reviewer_operation": "site-review-UfpbJqv7xeodYEaZDZ9aBU-YuB5AopEMAyCxBpkJh6g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definition and the equality clause in Part A, Problem 3, supply the complete selected claim. The replacement preserves its predicate and positive infinitude quantifier. The management detail contains the exact replacement proposition and retains all four source references and both translations. KaTeX 0.19.1 rendered all ten inline formulas in the frozen bilingual statements and assumptions with the intended symbols and subscripts. In run 49023127961 attempt 1, the plan and extraction log identify pull request 1 at head 9fb329cfc081163cf5c46a735c55fe90faaa9f5f. The log reports an unexpected closing parenthesis at line 5, column 44, and exit code 1. The replacement removes the local let expression that was present in that target. This approval covers source correspondence and static equivalence. Elaboration of the replacement remains to be verified by CI.",
+  "source_digest": "4514db3c27655daa692586a7f1ad647fac6ffbd22779c5c054faedae5148385b",
+  "target_id": "proposition"
+}
