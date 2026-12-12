@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "List the primes in increasing order as $p_0=2,p_1=3,\\ldots$",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $d_n=p_{n+1}-p_n$ for each $n\\geq0$",
+      "id": "gap-definition",
+      "lean_fragment": "let gap : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d_{n+1}=d_n$",
+      "id": "adjacent-gap-equality",
+      "lean_fragment": "gap n = gap (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many indices $n\\geq0$ for which $d_{n+1}=d_n$?",
+      "id": "infinitely-many-indices",
+      "lean_fragment": "Set.Infinite {n : ℕ | gap n = gap (n + 1)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05829040f945dec1a4354c16a5d726a585e3d373",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the conjecture as infinitude of the starting indices of equally spaced triples of consecutive primes. The common gap may vary from one triple to the next.",
+      "credit": "Paul Erdős stated the conjecture in Problem 3 on page 292 of Some unsolved problems. Erdős and Alfréd Rényi proved an upper bound showing that equal adjacent gaps have density zero. In Problem 5 on the same page, Erdős credits Sarvadaman Chowla for proving infinitude when intervening primes may be skipped.",
+      "motivation": "Three, five, and seven are consecutive primes with equal gaps. Erdős asked whether this pattern recurs arbitrarily far along the primes.",
+      "statement": "Are there infinitely many indices $n\\geq0$ for which $d_{n+1}=d_n$?",
+      "title": "Erdős’s conjecture on infinitely many equal adjacent prime gaps"
+    },
+    "zh": {
+      "contribution": "Lean 命题用起始下标集合的无穷性表达这个猜想。每个三元组由依次相邻的三个素数组成，组内两段间隔相等，各组的间隔可以不同。",
+      "credit": "保罗·埃尔德什在《一些未解决的问题》第 292 页第 3 题中提出这一猜想。他与阿尔弗雷德·雷尼证明了一个上界，由此可知相邻间隔相等的下标密度为零。同页第 5 题记载，萨尔瓦达曼·乔拉已证明允许跳过中间素数时有无穷多个三项素数等差数列。",
+      "motivation": "三、五、七是三个间隔相等的连续素数。埃尔德什想知道，在素数序列中无论走到多远，后面是否还能找到这样的三元组。",
+      "statement": "是否有无穷多个下标 $n\\geq0$ 满足 $d_{n+1}=d_n$？",
+      "title": "埃尔德什关于相邻素数间隔无穷多次相等的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201700-2DB1-InfinitelyManyAdjacentPrimeGapsAreEqual",
+  "review_scope": {
+    "boundary_cases": "At index zero the consecutive primes are two, three, and five, and their gaps are one and two. At index one the consecutive primes are three, five, and seven, and both gaps are two.",
+    "correspondence": {
+      "conclusion": "The set of indices at which the two successive gaps are equal is infinite. This is equivalent to finding a qualifying index beyond every natural bound.",
+      "correspondence": "At each index, the first difference runs from the first prime of the triple to the middle prime. The second runs from the middle prime to the last prime. Reversing the displayed equality has the same truth value. Using a zero-based numbering of the primes preserves the infinitude claim.",
+      "definitions": "The frozen manuscript enumerates all primes in increasing order from zero. Its gap at an index is the next prime minus the current prime.",
+      "hypotheses": "The index ranges over all natural numbers. Primality, increasing order, and adjacency follow from the enumeration of all primes.",
+      "reviewer": "site-review-5GvwxPhjmzJAxTdpQigyoudrjMsxONK3PdkJXPFDIc8",
+      "scope": "The target covers the equality clause in Problem 3. The density conjectures and strict chains of inequalities are separate questions. Problem 5 credits Chowla with an infinitude theorem for triples that may skip primes.",
+      "source_statement": "On printed page 292 of Some unsolved problems, the final clause of the opening conjecture in Part A, Problem 3, says that d at index n plus one equals d at index n for infinitely many n."
+    },
+    "dependencies": "The target uses Mathlib's enumeration of the primes, natural-number subtraction, and set infinitude. The frozen gap agrees with primeGap in the pinned Formal Conjectures source. The pinned conjecture is a statement of the problem.",
+    "domains": "The primes, the two gaps, and the starting index have natural-number values. The two gap indices differ by one, and each gap spans one step of the full prime enumeration.",
+    "nonvacuity": "Three, five, and seven give an actual member of the set. The source asks whether such members occur arbitrarily far along the prime list.",
+    "preparer": "site-publication-05829040f945dec1a4354c16a5d726a585e3d373",
+    "reviewer": "site-review-5GvwxPhjmzJAxTdpQigyoudrjMsxONK3PdkJXPFDIc8",
+    "source_sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a",
+    "target_digest": "bc3300edbc95fb13ddc85e6cffee6283429a23ca5168d803a2d0231e8131defb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Part A, Problem 3, printed page 292, the final clause of the opening conjecture.",
+    "path": "README.md",
+    "prior_credit": "Erdős proposed infinitude. Erdős and Rényi gave an upper bound for the frequency of ties.",
+    "revision": "05829040f945dec1a4354c16a5d726a585e3d373",
+    "sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a"
+  },
+  "source_digest": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a",
+  "sources": {
+    "README.md": {
+      "sha256": "fe89a55b86586edb70896b40158f7d32a438af343802569c5219c96fcd3fa84a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet gap : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n\n  Set.Infinite {n : ℕ | gap n = gap (n + 1)}\n)\n",
+    "state": "preparing",
+    "target_digest": "bc3300edbc95fb13ddc85e6cffee6283429a23ca5168d803a2d0231e8131defb"
+  },
+  "target_id": "proposition"
+}
