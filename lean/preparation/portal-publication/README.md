@@ -28,7 +28,7 @@ Location: Part A, Problem 3, printed page 292, the final clause of the opening c
 
 Erdős proposed infinitude. Erdős and Rényi gave an upper bound for the frequency of ties.
 
-Previous manuscript commit: `856b2697667acf6908911053437139aafc2a3f2a`
+Previous manuscript commit: `05829040f945dec1a4354c16a5d726a585e3d373`
 
 ## 中文题名
 
